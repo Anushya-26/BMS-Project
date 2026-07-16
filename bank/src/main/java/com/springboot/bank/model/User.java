@@ -31,6 +31,7 @@ public class User {
     @Column(nullable = false)
     private String address;
 
+    @Enumerated(EnumType.STRING)
     private UserRole userRole;
 
 }

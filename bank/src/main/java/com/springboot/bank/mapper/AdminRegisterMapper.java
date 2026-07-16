@@ -8,7 +8,7 @@ import org.springframework.stereotype.Component;
 public class AdminRegisterMapper {
     public static Admin mapDtoToEntity(AdminRegisterDto adminRegisterDto) {
         Admin admin = new Admin();
-        admin.setRole(adminRegisterDto.adminRole());
+        admin.setAdminRole(adminRegisterDto.adminRole());
         return admin;
     }
 }

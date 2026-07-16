@@ -15,8 +15,8 @@ public class Admin {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
 
-    @Column(nullable = false)
-    private AdminRole role;
+    @Enumerated(EnumType.STRING)
+    private AdminRole adminRole;
 
     @ManyToOne
     @JoinColumn(name = "user_id")

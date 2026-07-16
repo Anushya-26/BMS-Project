@@ -15,7 +15,17 @@ import org.springframework.web.bind.annotation.RestController;
 public class AdminController {
     private final AdminService adminService;
 
-    @PostMapping("/add")
+    /*
+    {
+        "username" : "hradmin01",
+            "password" : "HumRes@123",
+            "email" : "hradmin01@maverickbank.com",
+            "phoneNumber" : "9876543212",
+            "address" : "Maverick Bank Corporate Office, Hyderabad, Telangana",
+            "adminRole" : "HR_ADMINISTRATOR"
+    }
+    */
+    @PostMapping("/register")
     public void register(@Valid @RequestBody AdminRegisterDto adminRegisterDto) {
         adminService.register(adminRegisterDto);
     }

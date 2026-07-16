@@ -4,10 +4,7 @@ import com.springboot.bank.dto.request.CustomerRegisterDto;
 import com.springboot.bank.service.CustomerService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/bank/")
@@ -15,9 +12,9 @@ import org.springframework.web.bind.annotation.RestController;
 public class CustomerController {
     private final CustomerService customerService;
 
-    @PostMapping("/register")
-    public void register(@Valid @RequestBody CustomerRegisterDto customerRegisterDto) {
-        customerService.register(customerRegisterDto);
+    @PostMapping("/register/{branchId}/{employeeId}")
+    public void register(@Valid @RequestBody CustomerRegisterDto customerRegisterDto, @PathVariable long branchId, @PathVariable long employeeId) {
+        customerService.register(customerRegisterDto, branchId, employeeId);
     }
 
 

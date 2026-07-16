@@ -1,5 +1,6 @@
 package com.springboot.bank.model;
 
+import com.springboot.bank.enums.AccountType;
 import com.springboot.bank.enums.Status;
 import jakarta.persistence.*;
 import lombok.*;
@@ -17,8 +18,8 @@ public class Account {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
 
-    @Column(nullable = false)
-    private String type;
+    @Enumerated(EnumType.STRING)
+    private AccountType type;
 
     @Column(nullable = false)
     private double balance;
