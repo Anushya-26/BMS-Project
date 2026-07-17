@@ -1,6 +1,8 @@
 package com.springboot.bank.model;
 
+import com.springboot.bank.enums.EmployeeRole;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
 
@@ -29,6 +31,9 @@ public class Employee {
     @CreationTimestamp
     @Column(nullable = false)
     private Instant joinedDate;
+
+    @NotNull(message = "Employee role is mandatory")
+    EmployeeRole employeeRole;
 
     @OneToOne
     @JoinColumn(name = "user_id")

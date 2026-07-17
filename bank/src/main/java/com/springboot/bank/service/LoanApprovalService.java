@@ -11,7 +11,14 @@ import com.springboot.bank.repository.LoanApprovalRepository;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import com.springboot.bank.dto.response.LoanApprovalResponseDto;
+import com.springboot.bank.enums.Status;
+import com.springboot.bank.exception.ResourceNotFoundException;
+import com.springboot.bank.mapper.LoanApprovalResponseMapper;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 
+import java.util.List;
 @Service
 @RequiredArgsConstructor
 public class LoanApprovalService {
@@ -38,5 +45,50 @@ public class LoanApprovalService {
 
         loanApprovalRepository.save(loanApproval);
     }
+    public List<LoanApprovalResponseDto> getAll(int page, int size) {
 
+        Pageable pageable = PageRequest.of(page, size);
+
+        List<LoanApproval> list = loanApprovalRepository.findAll(pageable).getContent();
+
+        return list
+                .stream()
+                .map(LoanApprovalResponseMapper::mapEntityToDto)
+                .toList();
+
+    }
+    public LoanApprovalResponseDto getById(long id) {
+
+        LoanApproval loanApproval = loanApprovalRepository.findById(id)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Loan Approval id is invalid"));
+
+        return LoanApprovalResponseMapper.mapEntityToDto(loanApproval);
+
+    }
+    public List<LoanApprovalResponseDto> getByAdmin(Long adminId) {
+
+        return loanApprovalRepository.findByAdminId(adminId)
+                .stream()
+                .map(LoanApprovalResponseMapper::mapEntityToDto)
+                .toList();
+
+    }
+    public LoanApprovalResponseDto getByLoanApplication(Long loanApplicationId) {
+
+        LoanApproval loanApproval = loanApprovalRepository.findByLoanApplicationId(loanApplicationId)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Loan Approval not found"));
+
+        return LoanApprovalResponseMapper.mapEntityToDto(loanApproval);
+
+    }
+    public List<LoanApprovalResponseDto> getByStatus(Status status) {
+
+        return loanApprovalRepository.findByStatus(status)
+                .stream()
+                .map(LoanApprovalResponseMapper::mapEntityToDto)
+                .toList();
+
+    }
 }

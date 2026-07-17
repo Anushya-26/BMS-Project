@@ -9,6 +9,15 @@ import com.springboot.bank.repository.LoanApplicationRepository;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import com.springboot.bank.dto.response.DocumentResponseDto;
+import com.springboot.bank.enums.Status;
+import com.springboot.bank.exception.ResourceNotFoundException;
+import com.springboot.bank.mapper.DocumentResponseMapper;
+import com.springboot.bank.model.Document;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -29,5 +38,43 @@ public class DocumentService {
 
         documentRepository.save(document);
     }
+    public List<DocumentResponseDto> getAll(int page, int size) {
+
+        Pageable pageable = PageRequest.of(page, size);
+
+        List<Document> list = documentRepository.findAll(pageable).getContent();
+
+        return list
+                .stream()
+                .map(DocumentResponseMapper::mapEntityToDto)
+                .toList();
+
+    }
+    public DocumentResponseDto getById(long id) {
+
+        Document document = documentRepository.findById(id)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Document id is invalid"));
+
+        return DocumentResponseMapper.mapEntityToDto(document);
+
+    }
+    public List<DocumentResponseDto> getByLoanApplication(Long loanApplicationId) {
+
+        return documentRepository.findByLoanApplicationId(loanApplicationId)
+                .stream()
+                .map(DocumentResponseMapper::mapEntityToDto)
+                .toList();
+
+    }
+    public List<DocumentResponseDto> getByStatus(Status status) {
+
+        return documentRepository.findByStatus(status)
+                .stream()
+                .map(DocumentResponseMapper::mapEntityToDto)
+                .toList();
+
+    }
+
 
 }

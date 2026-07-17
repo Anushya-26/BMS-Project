@@ -1,14 +1,23 @@
 package com.springboot.bank.service;
 
 import com.springboot.bank.dto.request.TransactionRegisterDto;
+import com.springboot.bank.dto.response.TransactionResponseDto;
+import com.springboot.bank.enums.TransactionMode;
+import com.springboot.bank.enums.TransactionType;
+import com.springboot.bank.exception.ResourceNotFoundException;
 import com.springboot.bank.mapper.TransactionRegisterMapper;
+import com.springboot.bank.mapper.TransactionResponseMapper;
 import com.springboot.bank.model.Account;
 import com.springboot.bank.model.Transaction;
 import com.springboot.bank.repository.AccountRepository;
 import com.springboot.bank.repository.TransactionRepository;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -27,6 +36,50 @@ public class TransactionService {
         transaction.setAccount(account);
 
         transactionRepository.save(transaction);
+    }
+    public List<TransactionResponseDto> getAll(int page, int size) {
+
+        Pageable pageable = PageRequest.of(page, size);
+
+        List<Transaction> list = transactionRepository.findAll(pageable).getContent();
+
+        return list
+                .stream()
+                .map(TransactionResponseMapper::mapEntityToDto)
+                .toList();
+    }
+    public TransactionResponseDto getById(long id) {
+
+        Transaction transaction = transactionRepository.findById(id)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Transaction id is invalid"));
+
+        return TransactionResponseMapper.mapEntityToDto(transaction);
+
+    }
+    public List<TransactionResponseDto> getByAccount(Long accountId) {
+
+        return transactionRepository.findByAccountId(accountId)
+                .stream()
+                .map(TransactionResponseMapper::mapEntityToDto)
+                .toList();
+
+    }
+    public List<TransactionResponseDto> getByType(TransactionType transactionType) {
+
+        return transactionRepository.findByTransactionType(transactionType)
+                .stream()
+                .map(TransactionResponseMapper::mapEntityToDto)
+                .toList();
+
+    }
+    public List<TransactionResponseDto> getByMode(TransactionMode transactionMode) {
+
+        return transactionRepository.findByTransactionMode(transactionMode)
+                .stream()
+                .map(TransactionResponseMapper::mapEntityToDto)
+                .toList();
+
     }
 
 }

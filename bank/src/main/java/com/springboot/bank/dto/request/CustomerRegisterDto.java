@@ -11,6 +11,9 @@ import java.time.LocalDate;
 
 public record CustomerRegisterDto(
 
+        @NotBlank(message = "name is mandatory")
+        String name,
+
         @NotBlank(message = "username is mandatory")
         String username,
 

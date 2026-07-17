@@ -4,6 +4,8 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
 public record EmployeeRegisterDto (
+        @NotBlank(message = "name is mandatory")
+        String name,
         @NotBlank(message = "username is mandatory")
         String username,
         @NotBlank(message = "password is mandatory")

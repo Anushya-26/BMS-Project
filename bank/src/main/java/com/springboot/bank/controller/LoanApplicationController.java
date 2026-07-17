@@ -1,10 +1,12 @@
 package com.springboot.bank.controller;
 
 import com.springboot.bank.dto.request.LoanApplicationRegisterDto;
+import com.springboot.bank.dto.response.LoanApplicationResponseDto;
 import com.springboot.bank.service.LoanApplicationService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/loan-application/")
@@ -26,6 +28,38 @@ public class LoanApplicationController {
     public void register(@Valid @RequestBody LoanApplicationRegisterDto loanApplicationRegisterDto) {
 
         loanApplicationService.register(loanApplicationRegisterDto);
+
+    }
+    @GetMapping("/all")
+    public List<LoanApplicationResponseDto> getAll(
+
+            @RequestParam(defaultValue = "0") Integer page,
+
+            @RequestParam(defaultValue = "5") Integer size
+
+    ) {
+
+        return loanApplicationService.getAll(page, size);
+
+    }
+    @GetMapping("/{id}")
+    public LoanApplicationResponseDto getById(@PathVariable Long id) {
+
+        return loanApplicationService.getById(id);
+
+    }
+    @GetMapping("/customer/{customerId}")
+    public List<LoanApplicationResponseDto> getByCustomer(
+            @PathVariable Long customerId) {
+
+        return loanApplicationService.getByCustomer(customerId);
+
+    }
+    @GetMapping("/loan-type/{loanTypeId}")
+    public List<LoanApplicationResponseDto> getByLoanType(
+            @PathVariable Long loanTypeId) {
+
+        return loanApplicationService.getByLoanType(loanTypeId);
 
     }
 

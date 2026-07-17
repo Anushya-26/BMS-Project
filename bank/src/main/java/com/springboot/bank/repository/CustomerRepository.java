@@ -1,8 +1,14 @@
 package com.springboot.bank.repository;
 
 import com.springboot.bank.model.Customer;
-import com.springboot.bank.model.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 
+import java.util.Optional;
+
 public interface CustomerRepository extends JpaRepository<Customer, Long> {
+
+    Optional<Customer> findByUserEmail(String email);
+
+    Optional<Customer> findByUserPhoneNumber(String phoneNumber);
+
 }

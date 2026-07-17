@@ -1,10 +1,13 @@
 package com.springboot.bank.controller;
 
 import com.springboot.bank.dto.request.LoanApprovalRegisterDto;
+import com.springboot.bank.dto.response.LoanApprovalResponseDto;
+import com.springboot.bank.enums.Status;
 import com.springboot.bank.service.LoanApprovalService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/loan-approval/")
@@ -28,6 +31,46 @@ public class LoanApprovalController {
     public void register(@Valid @RequestBody LoanApprovalRegisterDto loanApprovalRegisterDto) {
 
         loanApprovalService.register(loanApprovalRegisterDto);
+
+    }
+    @GetMapping("/all")
+    public List<LoanApprovalResponseDto> getAll(
+
+            @RequestParam(defaultValue = "0") Integer page,
+
+            @RequestParam(defaultValue = "5") Integer size
+
+    ) {
+
+        return loanApprovalService.getAll(page, size);
+
+    }
+    @GetMapping("/{id}")
+    public LoanApprovalResponseDto getById(@PathVariable Long id) {
+
+        return loanApprovalService.getById(id);
+
+    }
+    @GetMapping("/admin/{adminId}")
+    public List<LoanApprovalResponseDto> getByAdmin(
+            @PathVariable Long adminId) {
+
+        return loanApprovalService.getByAdmin(adminId);
+
+    }
+    @GetMapping("/loan-application/{loanApplicationId}")
+    public LoanApprovalResponseDto getByLoanApplication(
+            @PathVariable Long loanApplicationId) {
+
+        return loanApprovalService.getByLoanApplication(loanApplicationId);
+
+    }
+
+    @GetMapping("/status/{status}")
+    public List<LoanApprovalResponseDto> getByStatus(
+            @PathVariable Status status) {
+
+        return loanApprovalService.getByStatus(status);
 
     }
 

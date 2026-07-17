@@ -11,6 +11,14 @@ import com.springboot.bank.repository.LoanTypeRepository;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import com.springboot.bank.dto.response.LoanApplicationResponseDto;
+import com.springboot.bank.exception.ResourceNotFoundException;
+import com.springboot.bank.mapper.LoanApplicationResponseMapper;
+import com.springboot.bank.model.LoanApplication;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -36,5 +44,43 @@ public class LoanApplicationService {
 
         loanApplicationRepository.save(loanApplication);
     }
+    public List<LoanApplicationResponseDto> getAll(int page, int size) {
+
+        Pageable pageable = PageRequest.of(page, size);
+
+        List<LoanApplication> list = loanApplicationRepository.findAll(pageable).getContent();
+
+        return list
+                .stream()
+                .map(LoanApplicationResponseMapper::mapEntityToDto)
+                .toList();
+
+    }
+    public LoanApplicationResponseDto getById(long id) {
+
+        LoanApplication loanApplication = loanApplicationRepository.findById(id)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Loan Application id is invalid"));
+
+        return LoanApplicationResponseMapper.mapEntityToDto(loanApplication);
+
+    }
+    public List<LoanApplicationResponseDto> getByCustomer(Long customerId) {
+
+        return loanApplicationRepository.findByCustomerId(customerId)
+                .stream()
+                .map(LoanApplicationResponseMapper::mapEntityToDto)
+                .toList();
+
+    }
+    public List<LoanApplicationResponseDto> getByLoanType(Long loanTypeId) {
+
+        return loanApplicationRepository.findByLoanTypeId(loanTypeId)
+                .stream()
+                .map(LoanApplicationResponseMapper::mapEntityToDto)
+                .toList();
+
+    }
+
 
 }
