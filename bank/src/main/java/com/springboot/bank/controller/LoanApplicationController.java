@@ -30,7 +30,7 @@ public class LoanApplicationController {
         loanApplicationService.register(loanApplicationRegisterDto);
 
     }
-    @GetMapping("/all")
+    @GetMapping("/get/all")
     public List<LoanApplicationResponseDto> getAll(
 
             @RequestParam(defaultValue = "0") Integer page,
@@ -42,13 +42,13 @@ public class LoanApplicationController {
         return loanApplicationService.getAll(page, size);
 
     }
-    @GetMapping("/{id}")
+    @GetMapping("/get/-by-id/{id}")
     public LoanApplicationResponseDto getById(@PathVariable Long id) {
 
         return loanApplicationService.getById(id);
 
     }
-    @GetMapping("/customer/{customerId}")
+    @GetMapping("/get/by-customer-id/{customerId}")
     public List<LoanApplicationResponseDto> getByCustomer(
             @PathVariable Long customerId) {
 
@@ -61,6 +61,13 @@ public class LoanApplicationController {
 
         return loanApplicationService.getByLoanType(loanTypeId);
 
+    }
+
+    @GetMapping("/get/unassigned")
+    public List<LoanApplicationResponseDto> getEmployeeUnassignedLoan(
+            @RequestParam(required = false, defaultValue = "0") int page,
+            @RequestParam(required = false, defaultValue = "10") int size) {
+        return loanApplicationService.getEmployeeUnassignedLoan(page,size);
     }
 
 }

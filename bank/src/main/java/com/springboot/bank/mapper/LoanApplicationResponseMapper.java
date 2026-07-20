@@ -19,7 +19,7 @@ public class LoanApplicationResponseMapper {
 
                 loanApplication.getCustomer().getId(),
 
-                loanApplication.getCustomer().getUser().getUserName(),
+                loanApplication.getCustomer().getUser().getUsername(),
 
                 loanApplication.getLoanType().getId(),
 

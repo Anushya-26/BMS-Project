@@ -9,7 +9,7 @@ public class UserRegisterMapper {
     public static User mapDtoToEntity(String name, String username, String password, String email, String phoneNumber, String address, UserRole userRole) {
         User user = new User();
         user.setName(name);
-        user.setUserName(username);
+        user.setUsername(username);
         user.setPassword(password);
         user.setEmail(email);
         user.setPhoneNumber(phoneNumber);

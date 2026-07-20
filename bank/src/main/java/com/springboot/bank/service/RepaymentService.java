@@ -13,7 +13,6 @@ import com.springboot.bank.dto.response.RepaymentResponseDto;
 import com.springboot.bank.enums.Status;
 import com.springboot.bank.exception.ResourceNotFoundException;
 import com.springboot.bank.mapper.RepaymentResponseMapper;
-import com.springboot.bank.model.Repayment;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 

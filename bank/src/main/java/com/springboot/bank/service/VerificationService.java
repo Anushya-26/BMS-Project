@@ -14,7 +14,6 @@ import org.springframework.stereotype.Service;
 import com.springboot.bank.dto.response.VerificationResponseDto;
 import com.springboot.bank.exception.ResourceNotFoundException;
 import com.springboot.bank.mapper.VerificationResponseMapper;
-import com.springboot.bank.model.Verification;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 

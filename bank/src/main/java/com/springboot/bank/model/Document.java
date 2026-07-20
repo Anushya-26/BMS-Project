@@ -34,4 +34,5 @@ public class Document {
     @JoinColumn(name = "loan_application_id")
     private LoanApplication loanApplication;
 
+
 }

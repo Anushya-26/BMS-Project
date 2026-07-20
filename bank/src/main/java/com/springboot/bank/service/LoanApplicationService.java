@@ -14,7 +14,6 @@ import org.springframework.stereotype.Service;
 import com.springboot.bank.dto.response.LoanApplicationResponseDto;
 import com.springboot.bank.exception.ResourceNotFoundException;
 import com.springboot.bank.mapper.LoanApplicationResponseMapper;
-import com.springboot.bank.model.LoanApplication;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 
@@ -83,4 +82,12 @@ public class LoanApplicationService {
     }
 
 
+    public List<LoanApplicationResponseDto> getEmployeeUnassignedLoan(int page, int size) {
+        Pageable pageable = PageRequest.of(page,size);
+        List<LoanApplication> list = loanApplicationRepository.getUnassignedLoanApplication(pageable);
+        return list
+                .stream()
+                .map(LoanApplicationResponseMapper::mapEntityToDto)
+                .toList();
+    }
 }

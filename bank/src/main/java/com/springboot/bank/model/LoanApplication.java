@@ -26,12 +26,15 @@ public class LoanApplication {
     private String purpose;
 
     @ManyToOne
+    @JoinColumn(name = "employee_id")
+    private Employee employee;
+
+    @ManyToOne
     @JoinColumn(name = "customer_id")
     private Customer customer;
 
     @ManyToOne
     @JoinColumn(name = "loan_type_id")
     private LoanType loanType;
-
 
 }

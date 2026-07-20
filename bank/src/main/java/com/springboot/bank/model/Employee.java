@@ -47,4 +47,6 @@ public class Employee {
     @JoinColumn(name = "admin_id")
     private Admin admin;
 
+
+
 }

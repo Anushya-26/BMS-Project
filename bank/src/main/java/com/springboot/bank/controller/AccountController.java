@@ -41,27 +41,28 @@ public class AccountController {
 
         return accountService.getAll(page, size);
     }
-    @GetMapping("/{id}")
+    @GetMapping("/get/by-id/{id}")
     public AccountResponseDto getById(@PathVariable Long id) {
 
         return accountService.getById(id);
     }
-    @GetMapping("/customer/{customerId}")
+    @GetMapping("/get/by-customer-id/{customerId}")
     public List<AccountResponseDto> getByCustomer(
             @PathVariable Long customerId) {
 
         return accountService.getByCustomer(customerId);
     }
-    @GetMapping("/status/{status}")
+    @GetMapping("/get/status/{status}")
     public List<AccountResponseDto> getByStatus(
             @PathVariable Status status) {
 
         return accountService.getByStatus(status);
     }
-    @GetMapping("/type/{accountType}")
+    @GetMapping("/get/by-account-type/{accountType}")
     public List<AccountResponseDto> getByType(
             @PathVariable AccountType accountType) {
 
         return accountService.getByType(accountType);
     }
+
 }

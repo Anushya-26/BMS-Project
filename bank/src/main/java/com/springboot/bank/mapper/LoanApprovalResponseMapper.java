@@ -25,7 +25,7 @@ public class LoanApprovalResponseMapper {
 
                 loanApproval.getAdmin().getId(),
 
-                loanApproval.getAdmin().getUser().getUserName()
+                loanApproval.getAdmin().getUser().getUsername()
         );
 
     }

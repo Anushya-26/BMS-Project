@@ -18,6 +18,7 @@ import com.springboot.bank.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -29,6 +30,8 @@ public class EmployeeService {
     private final UserRepository userRepository;
     private final AdminRepository adminRepository;
     private final BranchRepository branchRepository;
+    private final PasswordEncoder passwordEncoder;
+
     public void register(EmployeeRegisterDto employeeRegisterDto, long adminId, long branchId) {
         Admin admin = adminRepository.findById(adminId)
                 .orElseThrow(() -> new ResourceNotFoundException("Invalid adminId"));
@@ -45,6 +48,8 @@ public class EmployeeService {
                 employeeRegisterDto.address(),
                 UserRole.EMPLOYEE
         );
+        user.setPassword(passwordEncoder.encode(user.getPassword()));
+
         userRepository.save(user);
 
         Employee employee = EmployeeRegisterMapper.mapDtoToEntity(employeeRegisterDto);

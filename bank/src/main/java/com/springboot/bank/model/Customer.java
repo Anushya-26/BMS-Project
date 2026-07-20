@@ -43,4 +43,6 @@ public class Customer {
     @ManyToOne
     @JoinColumn(name = "branch_id")
     private Branch branch;
+
+
 }

@@ -2,7 +2,9 @@ package com.springboot.bank.repository;
 
 import com.springboot.bank.enums.Status;
 import com.springboot.bank.model.LoanApproval;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 
 import java.util.List;
 import java.util.Optional;
@@ -15,4 +17,10 @@ public interface LoanApprovalRepository extends JpaRepository<LoanApproval, Long
 
     List<LoanApproval> findByStatus(Status status);
 
+   @Query("""
+           select l 
+           from LoanApproval l
+           where l.status = "PENDING"
+           """)
+    List<LoanApproval> fetchPendingApproval(Pageable pageable);
 }

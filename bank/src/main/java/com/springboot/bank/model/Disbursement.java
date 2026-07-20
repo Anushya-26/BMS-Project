@@ -30,4 +30,5 @@ public class Disbursement {
     @ManyToOne
     @JoinColumn(name = "loan_approval_id")
     private LoanApproval loanApproval;
+
 }

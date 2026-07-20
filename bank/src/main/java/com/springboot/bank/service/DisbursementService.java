@@ -12,7 +12,6 @@ import org.springframework.stereotype.Service;
 import com.springboot.bank.dto.response.DisbursementResponseDto;
 import com.springboot.bank.exception.ResourceNotFoundException;
 import com.springboot.bank.mapper.DisbursementResponseMapper;
-import com.springboot.bank.model.Disbursement;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 

@@ -19,6 +19,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -30,6 +31,8 @@ public class CustomerService {
     private final BranchRepository branchRepository;
     private final EmployeeRepository employeeRepository;
     private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
+
 
     public void register(@Valid CustomerRegisterDto customerRegisterDto, long branchId, long employeeId) {
         Branch branch = branchRepository.findById(branchId)
@@ -46,6 +49,8 @@ public class CustomerService {
                 customerRegisterDto.phoneNumber(),
                 customerRegisterDto.address(),
                 UserRole.CUSTOMER);
+        user.setPassword(passwordEncoder.encode(user.getPassword()));
+
         userRepository.save(user);
 
         Customer customer = CustomerRegisterMapper.mapDtoToEntity(customerRegisterDto);

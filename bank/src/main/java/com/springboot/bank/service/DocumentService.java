@@ -13,10 +13,8 @@ import com.springboot.bank.dto.response.DocumentResponseDto;
 import com.springboot.bank.enums.Status;
 import com.springboot.bank.exception.ResourceNotFoundException;
 import com.springboot.bank.mapper.DocumentResponseMapper;
-import com.springboot.bank.model.Document;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
-
 import java.util.List;
 
 @Service

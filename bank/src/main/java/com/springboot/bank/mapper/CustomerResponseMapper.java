@@ -13,7 +13,7 @@ public class CustomerResponseMapper {
 
                 customer.getUser().getName(),
 
-                customer.getUser().getUserName(),
+                customer.getUser().getUsername(),
 
                 customer.getUser().getEmail(),
 

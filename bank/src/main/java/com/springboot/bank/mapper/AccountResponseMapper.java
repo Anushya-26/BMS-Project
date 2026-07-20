@@ -21,7 +21,7 @@ public class AccountResponseMapper {
 
                 account.getCustomer().getId(),
 
-                account.getCustomer().getUser().getUserName(),
+                account.getCustomer().getUser().getUsername(),
 
                 account.getBranch().getId(),
 

@@ -28,4 +28,7 @@ public class LoanType {
 
     @Column(nullable = false)
     private int  tensure;
+
+    private boolean isActive;
+
 }

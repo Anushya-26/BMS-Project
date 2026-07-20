@@ -25,4 +25,7 @@ public class Branch {
 
     @Column(nullable = false)
     private String contact;
+
+    private boolean isActive;
+
 }

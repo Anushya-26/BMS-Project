@@ -91,4 +91,12 @@ public class LoanApprovalService {
                 .toList();
 
     }
+
+    public List<LoanApprovalResponseDto> getPendingApproval(int page, int size) {
+        Pageable pageable = PageRequest.of(page,size);
+        List<LoanApproval> list = loanApprovalRepository.fetchPendingApproval(pageable);
+        return list.stream()
+                .map(LoanApprovalResponseMapper::mapEntityToDto)
+                .toList();
+    }
 }

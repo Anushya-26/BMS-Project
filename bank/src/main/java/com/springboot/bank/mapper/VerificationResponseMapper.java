@@ -19,7 +19,7 @@ public class VerificationResponseMapper {
 
                 verification.getEmployee().getId(),
 
-                verification.getEmployee().getUser().getUserName()
+                verification.getEmployee().getUser().getUsername()
         );
 
     }

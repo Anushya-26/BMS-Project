@@ -13,7 +13,7 @@ public class AdminResponseMapper {
 
                 admin.getUser().getName(),
 
-                admin.getUser().getUserName(),
+                admin.getUser().getUsername(),
 
                 admin.getUser().getEmail(),
 

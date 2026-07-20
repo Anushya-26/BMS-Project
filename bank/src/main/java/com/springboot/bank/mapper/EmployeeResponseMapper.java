@@ -13,7 +13,7 @@ public class EmployeeResponseMapper {
 
                 employee.getUser().getName(),
 
-                employee.getUser().getUserName(),
+                employee.getUser().getUsername(),
 
                 employee.getUser().getEmail(),
 

@@ -74,4 +74,11 @@ public class LoanApprovalController {
 
     }
 
+    @GetMapping("/get/pending_approval")
+    public List<LoanApprovalResponseDto> getPendingApproval(
+            @RequestParam(required = false, defaultValue = "0") int page,
+            @RequestParam(required = false,  defaultValue = "10") int size) {
+        return loanApprovalService.getPendingApproval(page, size);
+    }
+
 }

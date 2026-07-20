@@ -37,4 +37,6 @@ public class Account {
     @ManyToOne
     @JoinColumn(name = "branch_id")
     private Branch branch;
+
+    private boolean isActive;
 }
