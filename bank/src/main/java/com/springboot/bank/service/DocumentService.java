@@ -24,6 +24,8 @@ public class DocumentService {
 
     private final DocumentRepository documentRepository;
     private final LoanApplicationRepository loanApplicationRepository;
+    private final String invalidMsg = "Document id is invalid";
+
 
     public void register(@Valid DocumentRegisterDto documentRegisterDto) {
         LoanApplication loanApplication = loanApplicationRepository
@@ -45,7 +47,7 @@ public class DocumentService {
 
     public DocumentResponseDto getById(long id) {
         Document document = documentRepository.findById(id)
-                .orElseThrow(() ->new ResourceNotFoundException("Document id is invalid"));
+                .orElseThrow(() ->new ResourceNotFoundException(invalidMsg));
         return DocumentResponseMapper.mapEntityToDto(document);
     }
 
@@ -65,9 +67,9 @@ public class DocumentService {
 
     public void update(long id, @Valid DocumentUpdateDto documentUpdateDto) {
         Document document = documentRepository.findById(id)
-                .orElseThrow(() ->new ResourceNotFoundException("Document id is invalid"));
+                .orElseThrow(() ->new ResourceNotFoundException(invalidMsg));
         LoanApplication loanApplication  = loanApplicationRepository.findById(documentUpdateDto.loanApplicationId())
-                .orElseThrow(() -> new RuntimeException("Loan Application not found"));
+                .orElseThrow(() -> new RuntimeException("Loan Application not found."));
         document.setDocType(documentUpdateDto.docType());
         document.setFilePath(documentUpdateDto.filePath());
         document.setLoanApplication(loanApplication);
@@ -76,7 +78,7 @@ public class DocumentService {
 
     public void delete(long id) {
         Document document = documentRepository.findById(id)
-                .orElseThrow(() ->new ResourceNotFoundException("Document id is invalid"));
+                .orElseThrow(() ->new ResourceNotFoundException(invalidMsg));
         documentRepository.delete(document);
     }
 

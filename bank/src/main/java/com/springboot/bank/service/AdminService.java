@@ -36,6 +36,7 @@ public class AdminService {
     private final TransactionRepository transactionRepository;
     private final LoanApplicationRepository loanApplicationRepository;
     private final LoanApprovalRepository loanApprovalRepository;
+    private final String Admin_Is_Invalid = "Admin id is invalid";
 
     public void register(@Valid AdminRegisterDto adminRegisterDto) {
         User user = UserRegisterMapper.mapDtoToEntity(
@@ -65,7 +66,7 @@ public class AdminService {
 
     public AdminResponseDto getById(long id) {
         Admin admin = adminRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Admin id is invalid"));
+                .orElseThrow(() -> new ResourceNotFoundException(Admin_Is_Invalid));
         return AdminResponseMapper.mapEntityToDto(admin);
     }
 
@@ -77,7 +78,7 @@ public class AdminService {
 
     public void update(long id, @Valid AdminUpdateDto adminUpdateDto) {
         Admin admin = adminRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Admin id is invalid"));
+                .orElseThrow(() -> new ResourceNotFoundException(Admin_Is_Invalid));
         admin.getUser().setName(adminUpdateDto.name());
         admin.getUser().setEmail(adminUpdateDto.email());
         admin.getUser().setAddress(adminUpdateDto.address());
@@ -87,7 +88,7 @@ public class AdminService {
 
     public void delete(long id) {
         Admin admin = adminRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Admin id is invalid"));
+                .orElseThrow(() -> new ResourceNotFoundException(Admin_Is_Invalid));
         admin.getUser().setActive(false);
         adminRepository.save(admin);
     }

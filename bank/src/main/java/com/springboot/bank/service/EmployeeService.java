@@ -35,7 +35,7 @@ public class EmployeeService {
     private final CustomerRepository customerRepository;
     private final LoanApprovalRepository loanApprovalRepository;
     private final DocumentRepository documentRepository;
-
+    private final String invalidMsg = "Employee id is invalid";
     @Transactional
     public void register(EmployeeRegisterDto employeeRegisterDto, long adminId, long branchId) {
         Admin admin = adminRepository.findById(adminId)
@@ -75,7 +75,7 @@ public class EmployeeService {
 
     public EmployeeResponseDto getById(long id) {
         Employee employee = employeeRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Employee id is invalid"));
+                .orElseThrow(() -> new ResourceNotFoundException(invalidMsg));
         return EmployeeResponseMapper.mapEntityToDto(employee);
     }
 
@@ -89,7 +89,7 @@ public class EmployeeService {
     
     public void update(long id, @Valid EmployeeUpdateDto employeeUpdateDto) {
         Employee employee = employeeRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Employee id is invalid"));
+                .orElseThrow(() -> new ResourceNotFoundException(invalidMsg));
         employee.getUser().setName(employeeUpdateDto.name());
         employee.getUser().setPhoneNumber(employeeUpdateDto.phoneNumber());
         employee.getUser().setEmail(employeeUpdateDto.email());
@@ -103,7 +103,7 @@ public class EmployeeService {
 
     public void delete(long id) {
         Employee employee = employeeRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Employee id is invalid"));
+                .orElseThrow(() -> new ResourceNotFoundException(invalidMsg));
         employee.getUser().setActive(false);
         employeeRepository.save(employee);   
     }

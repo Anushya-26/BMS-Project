@@ -3,7 +3,6 @@ package com.springboot.bank.config;
 import com.springboot.bank.dto.response.ErrorResponseDto;
 import com.springboot.bank.exception.ResourceNotFoundException;
 import org.springframework.http.ResponseEntity;
-import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -22,9 +21,9 @@ public class GlobalExceptionHandler {
         BindingResult bindingResult = e.getBindingResult();
         List<FieldError> list = bindingResult.getFieldErrors();
         Map<String, String> map = new HashMap<>();
-        list.forEach(err -> {
-            map.put(err.getField(), err.getDefaultMessage());
-        });
+        list.forEach(err ->
+            map.put(err.getField(), err.getDefaultMessage())
+        );
         return ResponseEntity
                 .badRequest()
                 .body(map);

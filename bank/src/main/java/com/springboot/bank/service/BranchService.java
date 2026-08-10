@@ -20,7 +20,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class BranchService {
     private final BranchRepository branchRepository;
-
+    private final String Branch_Id_Invalid = "Branch id is invalid";
     public void register(@Valid BranchRegisterDto branchRegisterDto) {
         Branch branch = BranchRegisterMapper.mapDtoToEntity(branchRegisterDto);
         branchRepository.save(branch);
@@ -37,7 +37,7 @@ public class BranchService {
 
     public BranchResponseDto getById(long id) {
         Branch branch = branchRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Branch id is invalid"));
+                .orElseThrow(() -> new ResourceNotFoundException(Branch_Id_Invalid));
         return BranchResponseMapper.mapEntityToDto(branch);
     }
 
@@ -49,7 +49,7 @@ public class BranchService {
 
     public void update(long id, BranchUpdateDto branchUpdateDto) {
         Branch branch = branchRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Branch id is invalid"));
+                .orElseThrow(() -> new ResourceNotFoundException(Branch_Id_Invalid));
         branch.setLocation(branchUpdateDto.location());
         branch.setName(branchUpdateDto.name());
         branch.setContact(branchUpdateDto.contact());
@@ -58,7 +58,7 @@ public class BranchService {
 
     public void delete(long id) {
         Branch branch = branchRepository.findByIdAndIsActiveTrue(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Branch id is invalid"));
+                .orElseThrow(() -> new ResourceNotFoundException(Branch_Id_Invalid));
         branch.setActive(false);
         branchRepository.save(branch);
     }

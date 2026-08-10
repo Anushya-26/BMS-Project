@@ -31,6 +31,7 @@ public class CustomerService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final AccountRepository accountRepository;
+    private final String invalidMsg = "Customer id is invalid";
 
     @Transactional
     public void register(@Valid CustomerRegisterDto customerRegisterDto, long branchId, long employeeId) {
@@ -69,7 +70,7 @@ public class CustomerService {
 
     public CustomerResponseDto getById(long id) {
         Customer customer = customerRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Customer id is invalid"));
+                .orElseThrow(() -> new ResourceNotFoundException(invalidMsg));
         return CustomerResponseMapper.mapEntityToDto(customer);
     }
 
@@ -87,7 +88,7 @@ public class CustomerService {
     public void update(long id, CustomerUpdateDto customerUpdateDto) {
 
         Customer customer = customerRepository.findById(id)
-                .orElseThrow(() ->new ResourceNotFoundException("Customer id is invalid"));
+                .orElseThrow(() ->new ResourceNotFoundException(invalidMsg));
         customer.getUser().setName(customerUpdateDto.name());
         customer.getUser().setPhoneNumber(customerUpdateDto.phoneNumber());
         customer.getUser().setEmail(customerUpdateDto.email());
@@ -99,7 +100,7 @@ public class CustomerService {
     }
     public void delete(long id) {
         Customer customer = customerRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Customer id is invalid"));
+                .orElseThrow(() -> new ResourceNotFoundException(invalidMsg));
         customer.getUser().setActive(false);
         customerRepository.save(customer);
     }

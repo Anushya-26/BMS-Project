@@ -22,6 +22,7 @@ public class DisbursementService {
 
     private final DisbursementRepository disbursementRepository;
     private final LoanApprovalRepository loanApprovalRepository;
+    private final String invalidMsg = "Disbursement id is invalid";
 
     public void register(@Valid DisbursementRegisterDto disbursementRegisterDto) {
         LoanApproval loanApproval = loanApprovalRepository
@@ -43,19 +44,19 @@ public class DisbursementService {
 
     public DisbursementResponseDto getById(long id) {
         Disbursement disbursement = disbursementRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Disbursement id is invalid"));
+                .orElseThrow(() -> new ResourceNotFoundException(invalidMsg));
         return DisbursementResponseMapper.mapEntityToDto(disbursement);
     }
 
     public DisbursementResponseDto getByLoanApproval(Long loanApprovalId) {
         Disbursement disbursement = disbursementRepository.findByLoanApprovalId(loanApprovalId)
-                .orElseThrow(() -> new ResourceNotFoundException("Disbursement not found"));
+                .orElseThrow(() -> new ResourceNotFoundException(invalidMsg));
         return DisbursementResponseMapper.mapEntityToDto(disbursement);
     }
 
     public void delete(long id) {
         Disbursement disbursement = disbursementRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Disbursement not found"));
+                .orElseThrow(() -> new ResourceNotFoundException(invalidMsg));
         disbursementRepository.delete(disbursement);
     }
 }

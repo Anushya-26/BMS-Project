@@ -14,7 +14,7 @@ import java.util.function.Function;
 @Component
 public class JwtUtility {
     private String SECRET_KEY = "secret";
-    private final long expiry_time= 1*24*60*60*1000;
+    private final long expiry_time= 1L*24*60*60*1000;
 
     // Extracts the username from the token
     public String extractUsername(String token) {

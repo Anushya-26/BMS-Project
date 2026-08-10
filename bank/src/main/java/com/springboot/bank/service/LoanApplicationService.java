@@ -74,8 +74,6 @@ public class LoanApplicationService {
                 .toList();
     }
 
-
-
     public void update(long id, @Valid LoanApplicationUpdateDto loanApplicationUpdateDto) {
         LoanApplication loanApplication = loanApplicationRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Loan Application id is invalid"));
