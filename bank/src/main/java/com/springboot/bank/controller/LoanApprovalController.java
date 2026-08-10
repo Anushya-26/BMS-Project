@@ -16,16 +16,7 @@ import java.util.List;
 
 public class LoanApprovalController {
     private final LoanApprovalService loanApprovalService;
-    /*
-    {
-        "sanctionAmount":450000,
-        "interest":8.5,
-        "status":"APPROVED",
-        "remarks":"Loan approved after document verification",
-        "loanApplicationId":1,
-        "adminId":1
-    }
-    */
+
 
     @PostMapping("/register")
     public void register(@Valid @RequestBody LoanApprovalRegisterDto loanApprovalRegisterDto) {

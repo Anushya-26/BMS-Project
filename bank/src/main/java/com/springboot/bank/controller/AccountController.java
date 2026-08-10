@@ -19,15 +19,6 @@ import java.util.List;
 
 public class AccountController {
     private final AccountService accountService;
-    /*
-    {
-        "type":"SAVINGS",
-        "balance":5000,
-        "status":"ACTIVE",
-        "customerId":1,
-        "branchId":1
-    }
-    */
 
     @PostMapping("/register")
     public void register(@Valid @RequestBody AccountRegisterDto accountRegisterDto) {

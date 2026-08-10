@@ -16,14 +16,6 @@ import java.util.List;
 public class VerificationController {
     private final VerificationService verificationService;
 
-    /*
-    {
-        "remarks":"All submitted documents have been verified successfully.",
-        "loanApplicationId":1,
-        "employeeId":1
-    }
-    */
-
     @PostMapping("/register")
     public void register(@Valid @RequestBody VerificationRegisterDto verificationRegisterDto) {
         verificationService.register(verificationRegisterDto);

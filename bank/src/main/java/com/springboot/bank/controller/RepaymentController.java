@@ -17,15 +17,7 @@ import java.util.List;
 public class RepaymentController {
     private final RepaymentService repaymentService;
 
-    /*
-    {
-        "repaymentMethod":"ONLINE",
-        "amountDue":15000,
-        "amount_paid":15000,
-        "status":"COMPLETED",
-        "loanApplicationId":1
-    }
-    */
+
 
     @PostMapping("/register")
     public void register(@Valid @RequestBody RepaymentRegisterDto repaymentRegisterDto) {

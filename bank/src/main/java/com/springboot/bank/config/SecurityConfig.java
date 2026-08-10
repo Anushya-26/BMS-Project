@@ -22,6 +22,9 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 public class SecurityConfig {
     private final MyUserSecurityService myUserSecurityService;
     private final JwtFilter jwtFilter;
+    private static final String ADMIN = "ADMIN";
+    private static final String EMPLOYEE = "EMPLOYEE";
+    private static final String CUSTOMER = "CUSTOMER";
 
     @Bean
     public SecurityFilterChain securedFilterChain(HttpSecurity http) throws Exception {
@@ -42,21 +45,21 @@ public class SecurityConfig {
 
                         // Public lookup/reference data
                         .requestMatchers("/api/loan-type/get/all/**").permitAll()
-                        .requestMatchers("/api/document/**").hasAuthority("EMPLOYEE")
+                        .requestMatchers("/api/document/**").hasAuthority(EMPLOYEE)
 
                         // ADMIN
-                        .requestMatchers("/api/admin/**").hasAuthority("ADMIN")
+                        .requestMatchers("/api/admin/**").hasAuthority(ADMIN)
 
                         // EMPLOYEE
-                        .requestMatchers("/api/employee/**").hasAnyAuthority("EMPLOYEE", "ADMIN")
-                        .requestMatchers("/api/loan-approval/**").hasAnyAuthority("EMPLOYEE", "ADMIN")
-                        .requestMatchers("/api/loan-application/**").hasAnyAuthority("EMPLOYEE", "ADMIN", "CUSTOMER")
+                        .requestMatchers("/api/employee/**").hasAnyAuthority(EMPLOYEE, ADMIN)
+                        .requestMatchers("/api/loan-approval/**").hasAnyAuthority(EMPLOYEE, ADMIN)
+                        .requestMatchers("/api/loan-application/**").hasAnyAuthority(EMPLOYEE, ADMIN, CUSTOMER)
                          
                         // CUSTOMER
-                        .requestMatchers("/api/customer/**").hasAnyAuthority("CUSTOMER", "EMPLOYEE", "ADMIN")
-                        .requestMatchers("/api/account/**").hasAnyAuthority("CUSTOMER", "EMPLOYEE", "ADMIN")
-                        .requestMatchers("/api/transaction/**").hasAnyAuthority("CUSTOMER", "EMPLOYEE", "ADMIN")
-                        .requestMatchers("/api/branch/**").hasAnyAuthority("EMPLOYEE", "ADMIN")
+                        .requestMatchers("/api/customer/**").hasAnyAuthority(CUSTOMER, EMPLOYEE, ADMIN)
+                        .requestMatchers("/api/account/**").hasAnyAuthority(CUSTOMER, EMPLOYEE, ADMIN)
+                        .requestMatchers("/api/transaction/**").hasAnyAuthority(CUSTOMER, EMPLOYEE, ADMIN)
+                        .requestMatchers("/api/branch/**").hasAnyAuthority(EMPLOYEE, ADMIN)
                          
                         .anyRequest().authenticated()
                 )

@@ -16,15 +16,7 @@ import java.util.List;
 
 public class LoanTypeController {
     private final LoanTypeService loanTypeService;
-    /*
-    {
-        "name":"HOME_LOAN",
-        "interest":8.5,
-        "max_amount":5000000,
-        "min_amount":100000,
-        "tensure":240
-    }
-    */
+
 
     @PostMapping("/register")
     public void register(@Valid @RequestBody LoanTypeRegisterDto loanTypeRegisterDto) {

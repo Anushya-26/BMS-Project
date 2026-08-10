@@ -16,14 +16,7 @@ import java.util.List;
 
 public class LoanApplicationController {
     private final LoanApplicationService loanApplicationService;
-    /*
-    {
-        "loanAmount":500000,
-        "purpose":"Home Construction",
-        "customerId":1,
-        "loanTypeId":1
-    }
-    */
+
 
     @PostMapping("/register")
     public void register(@Valid @RequestBody LoanApplicationRegisterDto loanApplicationRegisterDto) {

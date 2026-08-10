@@ -29,6 +29,7 @@ public class AccountService {
     private final AccountRepository accountRepository;
     private final CustomerRepository customerRepository;
     private final BranchRepository branchRepository;
+    private static final String ACCOUNT_ID_INVALID = "Account id is invalid";
 
     public void register(@Valid AccountRegisterDto accountRegisterDto) {
 
@@ -59,7 +60,7 @@ public class AccountService {
 
     public AccountResponseDto getById(long id) {
         Account account = accountRepository.findByIdAndIsActiveTrue(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Account id is invalid"));
+                .orElseThrow(() -> new ResourceNotFoundException(ACCOUNT_ID_INVALID));
         return AccountResponseMapper.mapEntityToDto(account);
     }
 
@@ -86,14 +87,14 @@ public class AccountService {
 
     public void update(Long id, AccountUpdateDto accountUpdateDto) {
         Account account = accountRepository.findByIdAndIsActiveTrue(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Account id is invalid"));
+                .orElseThrow(() -> new ResourceNotFoundException(ACCOUNT_ID_INVALID));
         account.setStatus(accountUpdateDto.status());
         account.setType(accountUpdateDto.type());
         accountRepository.save(account);
     }
     public void delete(Long id) {
         Account account = accountRepository.findByIdAndIsActiveTrue(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Account id is invalid"));
+                .orElseThrow(() -> new ResourceNotFoundException(ACCOUNT_ID_INVALID));
 
         account.setActive(false);
         accountRepository.save(account);

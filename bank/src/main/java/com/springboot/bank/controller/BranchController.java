@@ -18,14 +18,7 @@ import java.util.List;
 public class BranchController {
     private final BranchService branchService;
 
-    /*
-     {
-    "name": "Kochi Branch",
-    "location": "MG Road, Kochi, Kerala",
-    "ifsc": "MVBK0001005",
-    "contact": "04842345678"
-  }
-     */
+
     @PostMapping("/register")
     public void register(@Valid @RequestBody BranchRegisterDto branchRegisterDto) {
         branchService.register(branchRegisterDto);

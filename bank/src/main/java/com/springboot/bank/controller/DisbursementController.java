@@ -1,6 +1,5 @@
 package com.springboot.bank.controller;
 
-import com.springboot.bank.dto.request.CustomerUpdateDto;
 import com.springboot.bank.dto.request.DisbursementRegisterDto;
 import com.springboot.bank.dto.response.DisbursementResponseDto;
 import com.springboot.bank.service.DisbursementService;
@@ -17,13 +16,6 @@ import java.util.List;
 
 public class DisbursementController {
     private final DisbursementService disbursementService;
-    /*
-    {
-        "amount":450000,
-        "paymentMethod":"BANK_TRANSFER",
-        "loanApprovalId":1
-    }
-    */
 
     @PostMapping("/register")
     public void register(@Valid @RequestBody DisbursementRegisterDto disbursementRegisterDto) {

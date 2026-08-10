@@ -19,16 +19,6 @@ import java.util.List;
 public class TransactionController {
     private final TransactionService transactionService;
 
-    /*
-    {
-        "amount":5000,
-        "transactionType":"DEPOSIT",
-        "transactionMode":"ONLINE",
-        "description":"Salary credited",
-        "accountId":1
-    }
-    */
-
     @PostMapping("/register")
     public void register(@Valid @RequestBody TransactionRegisterDto transactionRegisterDto) {
         transactionService.register(transactionRegisterDto);
