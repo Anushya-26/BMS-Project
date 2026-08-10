@@ -24,48 +24,38 @@ public class DisbursementService {
     private final LoanApprovalRepository loanApprovalRepository;
 
     public void register(@Valid DisbursementRegisterDto disbursementRegisterDto) {
-
         LoanApproval loanApproval = loanApprovalRepository
                 .findById(disbursementRegisterDto.loanApprovalId())
                 .orElseThrow(() -> new RuntimeException("Loan Approval not found"));
 
-        Disbursement disbursement =
-                DisbursementRegisterMapper.mapDtoToEntity(disbursementRegisterDto);
-
+        Disbursement disbursement = DisbursementRegisterMapper.mapDtoToEntity(disbursementRegisterDto);
         disbursement.setLoanApproval(loanApproval);
-
         disbursementRepository.save(disbursement);
     }
     public List<DisbursementResponseDto> getAll(int page, int size) {
-
         Pageable pageable = PageRequest.of(page, size);
-
         List<Disbursement> list = disbursementRepository.findAll(pageable).getContent();
-
         return list
                 .stream()
                 .map(DisbursementResponseMapper::mapEntityToDto)
                 .toList();
-
     }
+
     public DisbursementResponseDto getById(long id) {
-
         Disbursement disbursement = disbursementRepository.findById(id)
-                .orElseThrow(() ->
-                        new ResourceNotFoundException("Disbursement id is invalid"));
-
+                .orElseThrow(() -> new ResourceNotFoundException("Disbursement id is invalid"));
         return DisbursementResponseMapper.mapEntityToDto(disbursement);
-
     }
+
     public DisbursementResponseDto getByLoanApproval(Long loanApprovalId) {
-
         Disbursement disbursement = disbursementRepository.findByLoanApprovalId(loanApprovalId)
-                .orElseThrow(() ->
-                        new ResourceNotFoundException("Disbursement not found"));
-
+                .orElseThrow(() -> new ResourceNotFoundException("Disbursement not found"));
         return DisbursementResponseMapper.mapEntityToDto(disbursement);
-
     }
 
-
+    public void delete(long id) {
+        Disbursement disbursement = disbursementRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Disbursement not found"));
+        disbursementRepository.delete(disbursement);
+    }
 }

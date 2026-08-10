@@ -1,6 +1,7 @@
 package com.springboot.bank.controller;
 
 import com.springboot.bank.dto.request.BranchRegisterDto;
+import com.springboot.bank.dto.request.BranchUpdateDto;
 import com.springboot.bank.dto.response.BranchResponseDto;
 import com.springboot.bank.service.BranchService;
 import jakarta.validation.Valid;
@@ -12,6 +13,8 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/branch")
 @RequiredArgsConstructor
+@CrossOrigin(origins = "http://localhost:5173")
+
 public class BranchController {
     private final BranchService branchService;
 
@@ -28,20 +31,30 @@ public class BranchController {
         branchService.register(branchRegisterDto);
     }
 
-    @GetMapping("/all")
+    @GetMapping("/get/all/")
     public List<BranchResponseDto> getAll(
-            @RequestParam(defaultValue = "0") Integer page,
-            @RequestParam(defaultValue = "5") Integer size) {
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "5") int size) {
         return branchService.getAll(page, size);
     }
 
     @GetMapping("/{id}")
-    public BranchResponseDto getById(@PathVariable Long id) {
+    public BranchResponseDto getById(@PathVariable long id) {
         return branchService.getById(id);
     }
 
     @GetMapping("/ifsc/{ifsc}")
     public BranchResponseDto getByIfsc(@PathVariable String ifsc) {
         return branchService.getByIfsc(ifsc);
+    }
+
+    @PutMapping("/update/{id}")
+    public void update(@PathVariable long id, @Valid @RequestBody BranchUpdateDto branchUpdateDto) {
+        branchService.update(id, branchUpdateDto);
+    }
+
+    @DeleteMapping("/delete/{id}")
+    public void delete(@PathVariable long id) {
+        branchService.delete(id);
     }
 }

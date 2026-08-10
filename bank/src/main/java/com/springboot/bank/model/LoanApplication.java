@@ -37,4 +37,6 @@ public class LoanApplication {
     @JoinColumn(name = "loan_type_id")
     private LoanType loanType;
 
+    private boolean isActive = true;
+
 }

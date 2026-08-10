@@ -1,6 +1,7 @@
 package com.springboot.bank.service;
 
 import com.springboot.bank.dto.request.AccountRegisterDto;
+import com.springboot.bank.dto.request.AccountUpdateDto;
 import com.springboot.bank.dto.response.AccountResponseDto;
 import com.springboot.bank.enums.AccountType;
 import com.springboot.bank.enums.Status;
@@ -49,41 +50,52 @@ public class AccountService {
 
         Pageable pageable = PageRequest.of(page, size);
 
-        List<Account> list = accountRepository.findAll(pageable).getContent();
+        List<Account> list = accountRepository.findByIsActiveTrue(pageable).getContent();
 
         return list.stream()
                 .map(AccountResponseMapper::mapEntityToDto)
                 .toList();
     }
+
     public AccountResponseDto getById(long id) {
-
-        Account account = accountRepository.findById(id)
-                .orElseThrow(() ->
-                        new ResourceNotFoundException("Account id is invalid"));
-
+        Account account = accountRepository.findByIdAndIsActiveTrue(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Account id is invalid"));
         return AccountResponseMapper.mapEntityToDto(account);
     }
-    public List<AccountResponseDto> getByCustomer(Long customerId) {
 
+    public List<AccountResponseDto> getByCustomer(Long customerId) {
         return accountRepository.findByCustomerId(customerId)
                 .stream()
                 .map(AccountResponseMapper::mapEntityToDto)
                 .toList();
     }
-    public List<AccountResponseDto> getByStatus(Status status) {
 
+    public List<AccountResponseDto> getByStatus(Status status) {
         return accountRepository.findByStatus(status)
                 .stream()
                 .map(AccountResponseMapper::mapEntityToDto)
                 .toList();
     }
-    public List<AccountResponseDto> getByType(AccountType accountType) {
 
+    public List<AccountResponseDto> getByType(AccountType accountType) {
         return accountRepository.findByType(accountType)
                 .stream()
                 .map(AccountResponseMapper::mapEntityToDto)
                 .toList();
     }
 
+    public void update(Long id, AccountUpdateDto accountUpdateDto) {
+        Account account = accountRepository.findByIdAndIsActiveTrue(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Account id is invalid"));
+        account.setStatus(accountUpdateDto.status());
+        account.setType(accountUpdateDto.type());
+        accountRepository.save(account);
+    }
+    public void delete(Long id) {
+        Account account = accountRepository.findByIdAndIsActiveTrue(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Account id is invalid"));
 
+        account.setActive(false);
+        accountRepository.save(account);
+    }
 }

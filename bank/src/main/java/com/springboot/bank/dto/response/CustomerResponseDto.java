@@ -24,9 +24,7 @@ public record CustomerResponseDto(
 
         String pan,
 
-        String aathar,
-
-        KycsStatus kycs
+        String aathar
 
 ) {
 }

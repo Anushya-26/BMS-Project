@@ -1,6 +1,7 @@
 package com.springboot.bank.service;
 
 import com.springboot.bank.dto.request.BranchRegisterDto;
+import com.springboot.bank.dto.request.BranchUpdateDto;
 import com.springboot.bank.dto.response.BranchResponseDto;
 import com.springboot.bank.exception.ResourceNotFoundException;
 import com.springboot.bank.mapper.BranchRegisterMapper;
@@ -26,35 +27,39 @@ public class BranchService {
     }
 
     public List<BranchResponseDto> getAll(int page, int size) {
-
         Pageable pageable = PageRequest.of(page, size);
-
-        List<Branch> list = branchRepository.findAll(pageable).getContent();
-
+        List<Branch> list = branchRepository.findAllByIsActiveTrue(pageable);
         return list
                 .stream()
                 .map(BranchResponseMapper::mapEntityToDto)
                 .toList();
-
     }
+
     public BranchResponseDto getById(long id) {
-
         Branch branch = branchRepository.findById(id)
-                .orElseThrow(() ->
-                        new ResourceNotFoundException("Branch id is invalid"));
-
+                .orElseThrow(() -> new ResourceNotFoundException("Branch id is invalid"));
         return BranchResponseMapper.mapEntityToDto(branch);
-
     }
 
     public BranchResponseDto getByIfsc(String ifsc) {
-
         Branch branch = branchRepository.findByIfsc(ifsc)
-                .orElseThrow(() ->
-                        new ResourceNotFoundException("IFSC code is invalid"));
-
+                .orElseThrow(() -> new ResourceNotFoundException("IFSC code is invalid"));
         return BranchResponseMapper.mapEntityToDto(branch);
+   }
 
+    public void update(long id, BranchUpdateDto branchUpdateDto) {
+        Branch branch = branchRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Branch id is invalid"));
+        branch.setLocation(branchUpdateDto.location());
+        branch.setName(branchUpdateDto.name());
+        branch.setContact(branchUpdateDto.contact());
+        branchRepository.save(branch);
     }
 
+    public void delete(long id) {
+        Branch branch = branchRepository.findByIdAndIsActiveTrue(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Branch id is invalid"));
+        branch.setActive(false);
+        branchRepository.save(branch);
+    }
 }

@@ -1,7 +1,5 @@
 package com.springboot.bank.dto.response;
 
-import com.springboot.bank.enums.EmployeeRole;
-
 public record EmployeeResponseDto(
 
         long id,
@@ -16,7 +14,7 @@ public record EmployeeResponseDto(
 
         String address,
 
-        EmployeeRole employeeRole,
+        String designation,
 
         Long branchId,
 

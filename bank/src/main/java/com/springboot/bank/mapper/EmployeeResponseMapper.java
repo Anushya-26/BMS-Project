@@ -21,7 +21,7 @@ public class EmployeeResponseMapper {
 
                 employee.getUser().getAddress(),
 
-                employee.getEmployeeRole(),
+                employee.getDesignation(),
 
                 employee.getBranch().getId(),
 

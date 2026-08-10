@@ -38,5 +38,5 @@ public class Account {
     @JoinColumn(name = "branch_id")
     private Branch branch;
 
-    private boolean isActive;
+    private boolean isActive = true;
 }

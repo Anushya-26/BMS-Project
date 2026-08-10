@@ -17,6 +17,9 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.List;
 
 @Service
@@ -82,4 +85,35 @@ public class TransactionService {
 
     }
 
+    public List<TransactionResponseDto> getTransactionByUsername(String username) {
+        List<Transaction> list = transactionRepository.getTransactionByUsername(username);
+        return list.stream()
+                .map(TransactionResponseMapper :: mapEntityToDto)
+                .toList();
+    }
+
+    public List<TransactionResponseDto> getRecentTransaction(String username) {
+        List<Transaction> list = transactionRepository.findTop5ByAccountCustomerUserUsernameOrderByTransactionDateDesc(username);
+        return list.stream()
+                .map(TransactionResponseMapper :: mapEntityToDto)
+                .toList();
+        }
+
+    public List<TransactionResponseDto> getTransactionsByMonthAndYear(int month, int year) {
+
+            ZoneId zone = ZoneId.systemDefault();
+
+            LocalDate startDate = LocalDate.of(year, month, 1);
+            LocalDate endDate = startDate.plusMonths(1);
+
+            Instant start = startDate
+                    .atStartOfDay(zone)
+                    .toInstant();
+
+            Instant end = endDate
+                    .atStartOfDay(zone)
+                    .toInstant();
+
+            return transactionRepository.findByTransactionDateBetween(start, end);
+        }
 }

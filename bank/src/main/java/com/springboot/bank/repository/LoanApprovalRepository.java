@@ -15,12 +15,26 @@ public interface LoanApprovalRepository extends JpaRepository<LoanApproval, Long
 
     Optional<LoanApproval> findByLoanApplicationId(Long loanApplicationId);
 
+
     List<LoanApproval> findByStatus(Status status);
 
    @Query("""
            select l 
            from LoanApproval l
-           where l.status = "PENDING"
+           where l.status = "PROCESSING" 
            """)
     List<LoanApproval> fetchPendingApproval(Pageable pageable);
+
+   @Query("""
+    select count(l) from LoanApproval l
+    where l.status = ?1
+""")
+    Long countByStatus(Status status);
+
+    @Query("""
+           select l 
+           from LoanApproval l
+           where l.status = "SUCCESS" 
+           """)
+    List<LoanApproval> fetchApprovedLoan(Pageable pageable);
 }

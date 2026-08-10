@@ -6,12 +6,12 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PositiveOrZero;
 
 public record AccountRegisterDto(
-
         @NotNull(message = "Account type is mandatory")
         AccountType type,
 
+        @NotNull(message = "Balance is mandatory")
         @PositiveOrZero(message = "Balance cannot be negative")
-        double balance,
+        Double balance,
 
         @NotNull(message = "Status is mandatory")
         Status status,

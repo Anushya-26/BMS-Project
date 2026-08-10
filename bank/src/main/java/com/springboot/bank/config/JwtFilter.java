@@ -32,22 +32,14 @@ public class JwtFilter extends OncePerRequestFilter {
         String jwt = null;
 
         if (authorizationHeader != null && authorizationHeader.startsWith("Bearer ")) {
-            // Extracting jwt from the header value which has prefix of 'Bearer '
-            // jwt = authorizationHeader.split(" " )[1];
             jwt = authorizationHeader.substring(7);
-            // Fetch username from jwt token
             username = jwtUtility.extractUsername(jwt);
         }
 
-        // Now we work with the username
-
-        // if username is given and it's not already logged in[check SecurityContextHolder].
         if (username != null && SecurityContextHolder.getContext().getAuthentication() == null) {
-            // Fetch user details by username coming out of token
             UserDetails userDetails = myUserSecurityService.loadUserByUsername(username);
 
             if (jwtUtility.validateToken(jwt, userDetails.getUsername())) { // if validation is successful
-                // from here on we just pass on the user details to spring's filter
                 UsernamePasswordAuthenticationToken usernamePasswordAuthenticationToken =
                         new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
                 usernamePasswordAuthenticationToken
@@ -56,7 +48,6 @@ public class JwtFilter extends OncePerRequestFilter {
             }
         }
 
-        // pass on the api call to Spring filter and let it give either 401 or allow access
         filterChain.doFilter(request,response);
 
     }

@@ -25,16 +25,45 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain securedFilterChain(HttpSecurity http) throws Exception {
-
         http
                 .csrf(AbstractHttpConfigurer::disable)
+
                 .authorizeHttpRequests(authorize -> authorize
-                        .requestMatchers("/api/auth/login").authenticated()
-                        .requestMatchers(HttpMethod.POST, "/api/auth/add/admin").denyAll()
+
+                        // PUBLIC ENDPOINTS
+                        .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+                        .requestMatchers("/api/auth/login").permitAll()
+
+                        // Registration
+                        .requestMatchers(HttpMethod.POST, "/api/account/register").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/customer/customer-register/**").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/employee/register/**").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/branch/register/**").permitAll()
+
+                        // Public lookup/reference data
+                        .requestMatchers("/api/loan-type/get/all/**").permitAll()
+                        .requestMatchers("/api/document/**").hasAuthority("EMPLOYEE")
+
+                        // ADMIN
+                        .requestMatchers("/api/admin/**").hasAuthority("ADMIN")
+
+                        // EMPLOYEE
+                        .requestMatchers("/api/employee/**").hasAnyAuthority("EMPLOYEE", "ADMIN")
+                        .requestMatchers("/api/loan-approval/**").hasAnyAuthority("EMPLOYEE", "ADMIN")
+                        .requestMatchers("/api/loan-application/**").hasAnyAuthority("EMPLOYEE", "ADMIN", "CUSTOMER")
+                         
+                        // CUSTOMER
+                        .requestMatchers("/api/customer/**").hasAnyAuthority("CUSTOMER", "EMPLOYEE", "ADMIN")
+                        .requestMatchers("/api/account/**").hasAnyAuthority("CUSTOMER", "EMPLOYEE", "ADMIN")
+                        .requestMatchers("/api/transaction/**").hasAnyAuthority("CUSTOMER", "EMPLOYEE", "ADMIN")
+                        .requestMatchers("/api/branch/**").hasAnyAuthority("EMPLOYEE", "ADMIN")
+                         
                         .anyRequest().authenticated()
                 )
+
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
                 .httpBasic(Customizer.withDefaults());
+
         return http.build();
     }
 

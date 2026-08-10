@@ -1,6 +1,7 @@
 package com.springboot.bank.service;
 
 import com.springboot.bank.dto.request.DocumentRegisterDto;
+import com.springboot.bank.dto.request.DocumentUpdateDto;
 import com.springboot.bank.mapper.DocumentRegisterMapper;
 import com.springboot.bank.model.Document;
 import com.springboot.bank.model.LoanApplication;
@@ -25,54 +26,64 @@ public class DocumentService {
     private final LoanApplicationRepository loanApplicationRepository;
 
     public void register(@Valid DocumentRegisterDto documentRegisterDto) {
-
         LoanApplication loanApplication = loanApplicationRepository
                 .findById(documentRegisterDto.loanApplicationId())
                 .orElseThrow(() -> new RuntimeException("Loan Application not found"));
-
         Document document = DocumentRegisterMapper.mapDtoToEntity(documentRegisterDto);
-
         document.setLoanApplication(loanApplication);
-
         documentRepository.save(document);
     }
+
     public List<DocumentResponseDto> getAll(int page, int size) {
-
         Pageable pageable = PageRequest.of(page, size);
-
         List<Document> list = documentRepository.findAll(pageable).getContent();
-
         return list
                 .stream()
                 .map(DocumentResponseMapper::mapEntityToDto)
                 .toList();
-
     }
+
     public DocumentResponseDto getById(long id) {
-
         Document document = documentRepository.findById(id)
-                .orElseThrow(() ->
-                        new ResourceNotFoundException("Document id is invalid"));
-
+                .orElseThrow(() ->new ResourceNotFoundException("Document id is invalid"));
         return DocumentResponseMapper.mapEntityToDto(document);
-
     }
-    public List<DocumentResponseDto> getByLoanApplication(Long loanApplicationId) {
 
+    public List<DocumentResponseDto> getByLoanApplication(Long loanApplicationId) {
         return documentRepository.findByLoanApplicationId(loanApplicationId)
                 .stream()
                 .map(DocumentResponseMapper::mapEntityToDto)
                 .toList();
-
     }
-    public List<DocumentResponseDto> getByStatus(Status status) {
 
+    public List<DocumentResponseDto> getByStatus(Status status) {
         return documentRepository.findByStatus(status)
                 .stream()
                 .map(DocumentResponseMapper::mapEntityToDto)
                 .toList();
+    }
 
+    public void update(long id, @Valid DocumentUpdateDto documentUpdateDto) {
+        Document document = documentRepository.findById(id)
+                .orElseThrow(() ->new ResourceNotFoundException("Document id is invalid"));
+        LoanApplication loanApplication  = loanApplicationRepository.findById(documentUpdateDto.loanApplicationId())
+                .orElseThrow(() -> new RuntimeException("Loan Application not found"));
+        document.setDocType(documentUpdateDto.docType());
+        document.setFilePath(documentUpdateDto.filePath());
+        document.setLoanApplication(loanApplication);
     }
 
 
+    public void delete(long id) {
+        Document document = documentRepository.findById(id)
+                .orElseThrow(() ->new ResourceNotFoundException("Document id is invalid"));
+        documentRepository.delete(document);
+    }
+
+    public List<DocumentResponseDto> getPendingVerification() {
+        List<Document> list = documentRepository.findByStatus(Status.PROCESSING);
+        return list.stream()
+                .map(DocumentResponseMapper :: mapEntityToDto)
+                .toList();
+    }
 }

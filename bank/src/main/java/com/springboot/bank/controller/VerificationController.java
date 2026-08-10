@@ -11,8 +11,9 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/verification/")
 @RequiredArgsConstructor
-public class VerificationController {
+@CrossOrigin(origins = "http://localhost:5173")
 
+public class VerificationController {
     private final VerificationService verificationService;
 
     /*
@@ -25,40 +26,30 @@ public class VerificationController {
 
     @PostMapping("/register")
     public void register(@Valid @RequestBody VerificationRegisterDto verificationRegisterDto) {
-
         verificationService.register(verificationRegisterDto);
-
     }
+
     @GetMapping("/all")
     public List<VerificationResponseDto> getAll(
-
             @RequestParam(defaultValue = "0") Integer page,
-
-            @RequestParam(defaultValue = "5") Integer size
-
-    ) {
-
+            @RequestParam(defaultValue = "5") Integer size) {
         return verificationService.getAll(page, size);
-
     }
+
     @GetMapping("/{id}")
     public VerificationResponseDto getById(@PathVariable Long id) {
-
         return verificationService.getById(id);
-
     }
+
     @GetMapping("/employee/{employeeId}")
     public List<VerificationResponseDto> getByEmployee(
             @PathVariable Long employeeId) {
-
         return verificationService.getByEmployee(employeeId);
-
     }
+
     @GetMapping("/loan-application/{loanApplicationId}")
     public VerificationResponseDto getByLoanApplication(
             @PathVariable Long loanApplicationId) {
-
         return verificationService.getByLoanApplication(loanApplicationId);
-
     }
 }

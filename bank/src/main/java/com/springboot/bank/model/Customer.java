@@ -29,9 +29,6 @@ public class Customer {
     @Column(nullable = false, unique = true)
     private String aathar;
 
-    @Column(nullable = false)
-    private KycsStatus kycs;
-
     @OneToOne
     @JoinColumn(name = "user_id")
     private User user;

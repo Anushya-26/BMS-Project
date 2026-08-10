@@ -99,4 +99,12 @@ public class LoanApprovalService {
                 .map(LoanApprovalResponseMapper::mapEntityToDto)
                 .toList();
     }
+
+    public List<LoanApprovalResponseDto> getApprovedLoan(int page, int size) {
+        Pageable pageable = PageRequest.of(page,size);
+        List<LoanApproval> list = loanApprovalRepository.fetchApprovedLoan(pageable);
+        return list.stream()
+                .map(LoanApprovalResponseMapper::mapEntityToDto)
+                .toList();
+    }
 }

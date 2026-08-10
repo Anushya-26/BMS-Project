@@ -7,6 +7,7 @@ import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.MissingPathVariableException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 
@@ -29,13 +30,15 @@ public class GlobalExceptionHandler {
                 .body(map);
     }
 
-    @ExceptionHandler(HttpMessageNotReadableException.class)
-    public ResponseEntity<Map<String, String>> handleHttpMessageNotReadableException(HttpMessageNotReadableException e) {
-        Map<String, String> map = new HashMap<>();
-        map.put("error","All fields are mandatory");
+    @ExceptionHandler(MissingPathVariableException.class)
+    public ResponseEntity<ErrorResponseDto> handleMissingPathVariableException(
+            MissingPathVariableException e) {
+
         return ResponseEntity
                 .badRequest()
-                .body(map);
+                .body(new ErrorResponseDto(
+                        e.getVariableName() + " is mandatory"
+                ));
     }
 
     @ExceptionHandler(ResourceNotFoundException.class)

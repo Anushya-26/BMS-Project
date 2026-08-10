@@ -14,6 +14,7 @@ import java.security.Principal;
 @RestController
 @RequestMapping("/api/auth")
 @RequiredArgsConstructor
+@CrossOrigin(origins = "http://localhost:5173")
 public class AuthController {
     private final UserService userService;
     private final AdminService adminService;
@@ -25,16 +26,13 @@ public class AuthController {
     @GetMapping("/login")
     public TokenDto login(Principal principal){
         String loggedInUsername = principal.getName();
-        // Generate the token for this username
         String token = jwtUtility.generateToken(loggedInUsername);
-
-        // fetch user details to pass the role
         User user =  userService.getUserDetails(loggedInUsername);
-
         return new TokenDto(
                 token,
                 jwtUtility.extractExpiration(token).toString(),
-                user.getUserRole().toString()
+                user.getUserRole().toString(),
+                user.getName()
         );
     }
 }

@@ -27,10 +27,7 @@ public class CustomerResponseMapper {
 
                 customer.getPan(),
 
-                customer.getAathar(),
-
-                customer.getKycs()
-
+                customer.getAathar()
         );
 
     }

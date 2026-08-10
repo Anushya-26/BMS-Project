@@ -39,10 +39,9 @@ public record CustomerRegisterDto(
         String pan,
 
         @NotBlank(message = "Aadhaar number is mandatory")
-        String aathar,
+        String aathar
 
-        @NotNull(message = "KYC status is mandatory")
-        KycsStatus kycs
+
 
 ) {
 }

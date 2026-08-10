@@ -12,7 +12,6 @@ public class CustomerRegisterMapper{
         customer.setOccupation(customerRegisterDto.occupation());
         customer.setPan(customerRegisterDto.pan());
         customer.setAathar(customerRegisterDto.aathar());
-        customer.setKycs(customerRegisterDto.kycs());
         return customer;
     }
 }
