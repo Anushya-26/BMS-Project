@@ -1,6 +1,5 @@
 package com.springboot.bank.service;
 
-import com.springboot.bank.dto.request.AdminRegisterDto;
 import com.springboot.bank.exception.InvalidCredentialsException;
 import com.springboot.bank.model.User;
 import com.springboot.bank.repository.UserRepository;

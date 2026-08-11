@@ -16,6 +16,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
 import java.time.LocalDate;
@@ -29,12 +30,61 @@ public class TransactionService {
     private final TransactionRepository transactionRepository;
     private final AccountRepository accountRepository;
 
+    @Transactional
     public void register(@Valid TransactionRegisterDto transactionRegisterDto) {
 
-        Account account = accountRepository.findById(transactionRegisterDto.accountId())
-                .orElseThrow(() -> new RuntimeException("Account not found"));
+        Account account = accountRepository
+                .findByIdAndIsActiveTrue(transactionRegisterDto.accountId())
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Account not found or inactive"));
 
-        Transaction transaction = TransactionRegisterMapper.mapDtoToEntity(transactionRegisterDto);
+        double amount = transactionRegisterDto.amount();
+
+        if (amount <= 0) {
+            throw new IllegalArgumentException("Amount must be greater than zero");
+        }
+
+        TransactionType type = transactionRegisterDto.transactionType();
+
+        // DEPOSIT
+        if (type == TransactionType.DEPOSIT) {
+
+            account.setBalance(account.getBalance() + amount);
+
+        }
+
+        // WITHDRAW
+        else if (type == TransactionType.WITHDRAW) {
+
+            if (account.getBalance() < amount) {
+                throw new IllegalArgumentException(
+                        "Insufficient balance. Available balance: "
+                                + account.getBalance()
+                );
+            }
+
+            account.setBalance(account.getBalance() - amount);
+        }
+
+        // TRANSFER
+        else if (type == TransactionType.TRANSFER) {
+
+            if (account.getBalance() < amount) {
+                throw new IllegalArgumentException(
+                        "Insufficient balance. Available balance: "
+                                + account.getBalance()
+                );
+            }
+
+            account.setBalance(account.getBalance() - amount);
+        }
+
+        // Save updated balance
+        accountRepository.save(account);
+
+        // Create transaction
+        Transaction transaction =
+                TransactionRegisterMapper.mapDtoToEntity(transactionRegisterDto);
 
         transaction.setAccount(account);
 

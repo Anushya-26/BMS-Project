@@ -60,6 +60,7 @@ public class SecurityConfig {
                         .requestMatchers("/api/account/**").hasAnyAuthority(CUSTOMER, EMPLOYEE, ADMIN)
                         .requestMatchers("/api/transaction/**").hasAnyAuthority(CUSTOMER, EMPLOYEE, ADMIN)
                         .requestMatchers("/api/branch/**").hasAnyAuthority(EMPLOYEE, ADMIN)
+
                          
                         .anyRequest().authenticated()
                 )
